@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "administrative-offenses",
+      "title": "Кодекс Российской Федерации об административных правонарушениях (КоАП РФ)",
+      "path": "codes/administrative-offenses.json",
+      "articleCount": 1159
+    },
+    {
+      "id": "administrative-procedure",
+      "title": "Кодекс административного судопроизводства Российской Федерации (КАС РФ)",
+      "path": "codes/administrative-procedure.json",
+      "articleCount": 427
+    },
+    {
+      "id": "air",
+      "title": "Воздушный кодекс Российской Федерации",
+      "path": "codes/air.json",
+      "articleCount": 173
+    },
+    {
+      "id": "arbitration-procedure",
+      "title": "Арбитражный процессуальный кодекс Российской Федерации (АПК РФ)",
+      "path": "codes/arbitration-procedure.json",
+      "articleCount": 419
+    },
+    {
+      "id": "banking",
+      "title": "Банк России и банковская деятельность",
+      "path": "collections/banking.json",
+      "acts": [
+        "central-bank"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Бюджетный кодекс Российской Федерации",
+      "path": "codes/budget.json",
+      "articleCount": 441
+    },
+    {
+      "id": "civil",
+      "title": "Гражданский кодекс Российской Федерации",
+      "path": "codes/civil.json",
+      "articleCount": 1736
+    },
+    {
+      "id": "civil-procedure",
+      "title": "Гражданский процессуальный кодекс Российской Федерации (ГПК РФ)",
+      "path": "codes/civil-procedure.json",
+      "articleCount": 514
+    },
+    {
+      "id": "constitution",
+      "title": "Конституция Российской Федерации",
+      "path": "constitution/constitution.json",
+      "articleCount": 142
+    },
+    {
+      "id": "criminal",
+      "title": "Уголовный кодекс Российской Федерации (УК РФ)",
+      "path": "codes/criminal.json",
+      "articleCount": 537
+    },
+    {
+      "id": "criminal-procedure",
+      "title": "Уголовно-процессуальный кодекс Российской Федерации (УПК РФ)",
+      "path": "codes/criminal-procedure.json",
+      "articleCount": 560
+    },
+    {
+      "id": "family",
+      "title": "Семейный кодекс Российской Федерации (СК РФ)",
+      "path": "codes/family.json",
+      "articleCount": 177
+    },
+    {
+      "id": "forest",
+      "title": "Лесной кодекс Российской Федерации",
+      "path": "codes/forest.json",
+      "articleCount": 219
+    },
+    {
+      "id": "housing",
+      "title": "Жилищный кодекс Российской Федерации (ЖК РФ)",
+      "path": "codes/housing.json",
+      "articleCount": 243
+    },
+    {
+      "id": "inland-water-transport",
+      "title": "Кодекс внутреннего водного транспорта Российской Федерации",
+      "path": "codes/inland-water-transport.json",
+      "articleCount": 187
+    },
+    {
+      "id": "labor",
+      "title": "Трудовой кодекс Российской Федерации (ТК РФ)",
+      "path": "codes/labor.json",
+      "articleCount": 540
+    },
+    {
+      "id": "land",
+      "title": "Земельный кодекс Российской Федерации",
+      "path": "codes/land.json",
+      "articleCount": 198
+    },
+    {
+      "id": "merchant-shipping",
+      "title": "Кодекс торгового мореплавания Российской Федерации",
+      "path": "codes/merchant-shipping.json",
+      "articleCount": 468
+    },
+    {
+      "id": "penal-enforcement",
+      "title": "Уголовно-исполнительный кодекс Российской Федерации (УИК РФ)",
+      "path": "codes/penal-enforcement.json",
+      "articleCount": 226
+    },
+    {
+      "id": "tax",
+      "title": "Налоговый кодекс Российской Федерации",
+      "path": "codes/tax.json",
+      "articleCount": 815
+    },
+    {
+      "id": "urban-planning",
+      "title": "Градостроительный кодекс Российской Федерации",
+      "path": "codes/urban-planning.json",
+      "articleCount": 144
+    },
+    {
+      "id": "water",
+      "title": "Водный кодекс Российской Федерации",
+      "path": "codes/water.json",
+      "articleCount": 79
+    }
+  ]
+}
