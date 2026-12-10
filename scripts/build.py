@@ -11,6 +11,10 @@ from bs4.element import NavigableString, Tag
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUPER_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+TO_SUPER = str.maketrans("0123456789-.", SUPER_DIGITS + "⁻·")
+FROM_SUPER = str.maketrans(SUPER_DIGITS + "⁻·", "0123456789-.")
+SUPER_NUMBER = re.compile(r"^(Статья\s+)?(\d+(?:[.\-]\d+)*)([" + SUPER_DIGITS + "][" + SUPER_DIGITS + "⁻·]*)", re.I)
 ARTICLE = re.compile(r"^Статья\s+(\d+(?:[.\-]\d+)*)(?:\s*\.)?(?:\s+(.*))?$", re.I)
 NUMBERED = re.compile(r"^(\d+(?:[.\-]\d+)*)([.)])(?:\s|$)")
 LETTERED = re.compile(r"^([а-яё])\)(?:\s|$)", re.I)
@@ -43,8 +47,8 @@ def text_of(node):
     if node.name == "img":
         return node.get("alt", "") or ""
     text = "".join(text_of(child) for child in node.children)
-    if (node.name == "sup" or {"W9", "WB"}.intersection(node.get("class", []))) and re.fullmatch(r"\d+(?:\.\d+)*", text.strip()):
-        return "." + text.strip()
+    if node.name == "sup" or {"W9", "WB"}.intersection(node.get("class", [])):
+        return text.translate(TO_SUPER)
     return text
 
 
@@ -74,6 +78,14 @@ def blocks(container):
             yield from blocks(node)
 
 
+def label_text(text):
+    def replace(match):
+        prefix, base, suffix = match.groups()
+        return (prefix or "") + base + "." + suffix.translate(FROM_SUPER)
+
+    return SUPER_NUMBER.sub(replace, text)
+
+
 def subdivisions(content, *, point_numbers):
     result = {}
     current = None
@@ -81,7 +93,7 @@ def subdivisions(content, *, point_numbers):
         if block["kind"] != "paragraph":
             continue
         text = block["text"]
-        number = NUMBERED.match(text)
+        number = NUMBERED.match(label_text(text))
         letter = LETTERED.match(text)
         if number and number[2] == ".":
             if current is not None:
@@ -115,7 +127,8 @@ def read_source(cache, slug):
     local = {
         "constitution": ("102027595", "Конституция Российской Федерации"),
         "central-bank": ("102077052", "О Центральном банке Российской Федерации (Банке России)"),
-        "banks": ("102010096", "О банках и банковской деятельности"),
+        "banks": ("102010268", "О банках и банковской деятельности"),
+        "payment-system": ("102148779", "О национальной платежной системе"),
     }
     nd, title = local[slug]
     html = (cache / f"{slug}.full").read_bytes().decode("cp1251")
@@ -142,7 +155,7 @@ def parse(cache, slug, document_index, *, point_numbers=False):
     active = None
     for block, classes in blocks(container):
         text = block.get("text", "")
-        match = ARTICLE.fullmatch(text)
+        match = ARTICLE.fullmatch(label_text(text))
         if match:
             number, title = match.groups()
             previous = articles.get(number)
@@ -155,7 +168,7 @@ def parse(cache, slug, document_index, *, point_numbers=False):
                 )
                 placeholder.update(kind="historicalArticle", article=previous)
             # Some acts print the first paragraph on the same line as the number.
-            inline = slug in {"central-bank", "banks"} and not classes.intersection({"H", "T"})
+            inline = slug in {"central-bank", "banks", "payment-system"} and not classes.intersection({"H", "T"})
             active = {"source": document_index, "title": None if inline else title, "content": []}
             if inline and title:
                 active["content"].append({"kind": "paragraph", "text": title})
@@ -198,8 +211,9 @@ def main():
             groups[path.stem] = [path.stem]
     groups["constitution"] = ["constitution"]
     groups["central-bank"] = ["central-bank"]
-    if (args.cache / "banks.full").exists():
-        groups["banks"] = ["banks"]
+    for slug in ("banks", "payment-system"):
+        if (args.cache / f"{slug}.full").exists():
+            groups[slug] = [slug]
     catalog = []
     banking = {}
     for slug, items in groups.items():
@@ -216,7 +230,7 @@ def main():
             document["title"] = document["sources"][0]["title"].split(" Федеральный закон от ")[0]
         if slug == "constitution":
             path = "constitution/constitution.json"
-        elif slug in {"central-bank", "banks"}:
+        elif slug in {"central-bank", "banks", "payment-system"}:
             banking[slug] = document
             continue
         else:

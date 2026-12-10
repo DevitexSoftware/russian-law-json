@@ -48,7 +48,9 @@ def main():
     assert {"1", "104.1", "105", "222", "361"} <= criminal.keys()
     assert "2" in criminal["105"]["parts"]
     assert len(load("codes/civil.json")["sources"]) == 4
-    assert len(load("codes/tax.json")["sources"]) == 2
+    tax = load("codes/tax.json")
+    assert len(tax["sources"]) == 2
+    assert {"105.16-1", "333.32.3", "432"} <= tax["articles"].keys()
     assert len(load("constitution/constitution.json")["articles"]) == 142
     print(f"Проверено файлов: {len(entries)}")
 
